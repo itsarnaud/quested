@@ -1,10 +1,10 @@
 "use server";
 
-import { put } from "@vercel/blob";
 import sharp from "sharp";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { uploadPublicObject } from "@/server/storage";
 
 const MAX_UPLOAD_SIZE = 5 * 1024 * 1024; // 5MB, before compression
 
@@ -26,21 +26,11 @@ export async function uploadAvatar(formData: FormData) {
   const buffer = Buffer.concat(chunks);
   const webp = await sharp(buffer).resize(256, 256, { fit: "cover" }).webp({ quality: 80 }).toBuffer();
 
-  const blob = await put(
-    `avatars/${session.user.id}.webp`,
-    new Blob([new Uint8Array(webp)], { type: "image/webp" }),
-    {
-      access: "public",
-      contentType: "image/webp",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-    },
-  );
+  const objectUrl = await uploadPublicObject(`avatars/${session.user.id}.webp`, webp, "image/webp");
 
-  // Cache-bust: the pathname is stable (no random suffix) so we can
-  // overwrite it in place, but that means a CDN edge could keep serving
-  // the previous image unless the URL itself changes.
-  const url = `${blob.url}?v=${Date.now()}`;
+  // Cache-bust: the key is stable so we overwrite it in place, but browsers
+  // and caches would keep serving the previous image unless the URL changes.
+  const url = `${objectUrl}?v=${Date.now()}`;
 
   await prisma.user.update({
     where: { id: session.user.id },

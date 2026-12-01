@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+.claude
+.agents
+.windsurf
+.vercel
+coverage
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
