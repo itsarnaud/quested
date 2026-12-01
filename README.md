@@ -57,13 +57,13 @@ flowchart LR
 ## Tech stack
 
 - [Next.js](https://nextjs.org) (App Router) + TypeScript
-- [Prisma](https://www.prisma.io) + Postgres ([Neon](https://neon.tech) in production, Docker locally)
+- [Prisma](https://www.prisma.io) + Postgres (self-hosted in production, Docker locally)
 - [tRPC](https://trpc.io) for the API layer
 - [Auth.js](https://authjs.dev) (Google + Discord)
 - [next-intl](https://next-intl.dev) for French/English
 - [Tailwind CSS](https://tailwindcss.com)
-- [Vercel Blob](https://vercel.com/docs/vercel-blob) for avatars, hosted on Vercel
-- [Upstash Redis](https://upstash.com) for rate limiting
+- S3-compatible object storage for avatars ([OVHcloud Object Storage](https://www.ovhcloud.com/en/public-cloud/object-storage/) in production)
+- Redis for rate limiting, through the [Upstash](https://upstash.com) REST API (Upstash itself, or a self-hosted Redis behind [serverless-redis-http](https://github.com/hiett/serverless-redis-http))
 - [IGDB](https://api-docs.igdb.com) and [RAWG](https://rawg.io/apidocs) as game data sources
 
 ## Running locally
@@ -107,8 +107,8 @@ To get a working site you only need the first four rows — the rest can stay em
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Google sign-in | [Google Cloud Console](https://console.cloud.google.com), redirect URI `http://localhost:3000/api/auth/callback/google` |
 | `AUTH_DISCORD_ID` / `AUTH_DISCORD_SECRET` | Discord sign-in | [Discord Developer Portal](https://discord.com/developers/applications), redirect URI `http://localhost:3000/api/auth/callback/discord` |
 | `AUTH_STEAM_SECRET` | Linking a Steam account | Steam Web API key at [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey) — not OAuth, Steam uses OpenID |
-| `BLOB_STORE_ID` / `BLOB_READ_WRITE_TOKEN` | Avatar uploads | Vercel Blob store **in Public mode** (Storage → Create Database → Blob) |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Rate limiting | Free database at [upstash.com](https://upstash.com) |
+| `S3_*` | Avatar uploads | Any S3-compatible bucket with public read access; see `.env.example` for a local SeaweedFS container |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Rate limiting | Free database at [upstash.com](https://upstash.com), or Redis behind serverless-redis-http |
 | `SMTP_*` / `ALERT_EMAIL_TO` | Error alert emails in production | Any SMTP provider (see `src/instrumentation.ts`) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `VAPID_SUBJECT` | Web Push notifications | Generate a pair with `npx web-push generate-vapid-keys` |
 
@@ -116,8 +116,8 @@ You need at least one of the two sign-in providers (Google or Discord) to be abl
 
 ## Deployment
 
-The project is built for Vercel + Neon:
+Production runs as a Docker image (see `Dockerfile`) on a self-hosted server, deployed with [Coolify](https://coolify.io):
 
-- The Vercel function region should match the Neon database region (Paris/Frankfurt in this case), otherwise every DB request makes an unnecessary transatlantic round trip.
-- Migrations don't run automatically at build time (Vercel's network to Neon proved unreliable for this) — after any schema change, run `npx prisma migrate deploy` manually against the production database.
-- A daily Vercel Cron job (`vercel.json`) hits `/api/cron/game-releases` to notify users with wishlisted games that just released — set a `CRON_SECRET` env var on the project, Vercel sends it automatically as a Bearer token.
+- Migrations run when the container starts (`prisma migrate deploy`), before the server accepts requests.
+- `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY` and `S3_PUBLIC_URL` are read at build time, so they must be available to the image build as well as at runtime.
+- Two scheduled tasks call the cron routes with `Authorization: Bearer $CRON_SECRET`: `/api/cron/game-releases` daily at 08:00 (notifies users whose wishlisted games just released) and `/api/cron/psn-token-check` on Mondays at 09:00.
