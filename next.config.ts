@@ -3,7 +3,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-// Public media bucket (avatars), e.g. https://s3.gra.io.cloud.ovh.net/quested-media.
+// Public media bucket (avatars), e.g. https://quested-media.s3.gra.io.cloud.ovh.net (OVH only serves
+// anonymous reads on the bucket subdomain, not on the path-style URL).
 // Read at build time, so S3_PUBLIC_URL must be set as a build variable too.
 const mediaUrl = process.env.S3_PUBLIC_URL ? new URL(process.env.S3_PUBLIC_URL) : null;
 

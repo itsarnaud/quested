@@ -1,8 +1,8 @@
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
 // Public media (avatars) live in an S3-compatible bucket (OVH Object Storage in
-// production, MinIO locally). The bucket itself is made publicly readable with a
-// bucket policy, so objects are uploaded without per-object ACLs.
+// production, SeaweedFS locally). Each object is uploaded as public-read, while
+// the bucket itself stays private: avatars are readable, the listing is not.
 
 let client: S3Client | undefined;
 
@@ -15,7 +15,7 @@ function getClient(): S3Client {
       secretAccessKey: requireEnv("S3_SECRET_ACCESS_KEY"),
     },
     // Bucket in the path (https://endpoint/bucket/key) works on every
-    // S3-compatible provider, including MinIO without wildcard DNS.
+    // S3-compatible provider, without wildcard DNS.
     forcePathStyle: true,
   });
   return client;
@@ -44,6 +44,7 @@ export async function uploadPublicObject(
       Key: key,
       Body: body,
       ContentType: contentType,
+      ACL: "public-read",
       // Callers cache-bust with a query string when they overwrite a key, so
       // browsers and proxies can keep each URL for a long time.
       CacheControl: "public, max-age=31536000, immutable",
