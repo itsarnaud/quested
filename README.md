@@ -119,5 +119,6 @@ You need at least one of the two sign-in providers (Google or Discord) to be abl
 Production runs as a Docker image (see `Dockerfile`) on a self-hosted server, deployed with [Coolify](https://coolify.io):
 
 - Migrations run when the container starts (`prisma migrate deploy`), before the server accepts requests.
+- `AUTH_URL` must be set to the public URL (e.g. `https://quested.cc`): behind the reverse proxy, Auth.js would otherwise build OAuth callbacks on `http://localhost:3000`.
 - `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY` and `S3_PUBLIC_URL` are read at build time, so they must be available to the image build as well as at runtime.
 - Two scheduled tasks call the cron routes with `Authorization: Bearer $CRON_SECRET`: `/api/cron/game-releases` daily at 08:00 (notifies users whose wishlisted games just released) and `/api/cron/psn-token-check` on Mondays at 09:00.
