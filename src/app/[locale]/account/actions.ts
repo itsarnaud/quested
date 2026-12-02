@@ -17,8 +17,8 @@ export async function uploadAvatar(formData: FormData) {
   if (file.size > MAX_UPLOAD_SIZE) throw new Error("FILE_TOO_LARGE");
   if (!file.type.startsWith("image/")) throw new Error("INVALID_FILE_TYPE");
 
-  // file.arrayBuffer() crashes on Vercel's Fluid Compute runtime with
-  // "SharedArrayBuffer is not allowed" — read it as a Node stream instead.
+  // Read as a Node stream: file.arrayBuffer() failed with "SharedArrayBuffer
+  // is not allowed" on some runtimes.
   const chunks: Buffer[] = [];
   for await (const chunk of file.stream() as unknown as AsyncIterable<Uint8Array>) {
     chunks.push(Buffer.from(chunk));

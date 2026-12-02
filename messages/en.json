@@ -448,7 +448,7 @@
       },
       {
         "heading": "Hosting",
-        "body": "The site is hosted by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA.\nThe database is hosted by Neon Inc., in the Europe region (Frankfurt, Germany)."
+        "body": "The site and its database are hosted by OVH SAS, 2 rue Kellermann, 59100 Roubaix, France, on a server located in Germany. Profile pictures and backups are stored by OVH, in France."
       }
     ],
     "privacyTitle": "Privacy policy",
@@ -464,7 +464,7 @@
       },
       {
         "heading": "Who receives this data",
-        "body": "Google or Discord: authentication.\nSteam, PlayStation Network and Xbox: if you link one of these accounts, to import your library and achievements. Xbox goes through OpenXBL, a third-party service used to access the Xbox Live API.\nNeon: database hosting (European Union).\nVercel: site hosting.\nIGDB and RAWG: game search — never receive your personal data, only the search terms."
+        "body": "Google or Discord: authentication.\nSteam, PlayStation Network and Xbox: if you link one of these accounts, to import your library and achievements. Xbox goes through OpenXBL, a third-party service used to access the Xbox Live API.\nOVHcloud: hosting of the site, the database, profile pictures and backups (European Union).\nIGDB and RAWG: game search — never receive your personal data, only the search terms."
       },
       {
         "heading": "Retention period",

@@ -448,7 +448,7 @@
       },
       {
         "heading": "Hébergement",
-        "body": "Le site est hébergé par Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis.\nLa base de données est hébergée par Neon Inc., dans la région Europe (Frankfurt, Allemagne)."
+        "body": "Le site et sa base de données sont hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France, sur un serveur situé en Allemagne. Les photos de profil et les sauvegardes sont stockées chez OVH, en France."
       }
     ],
     "privacyTitle": "Politique de confidentialité",
@@ -464,7 +464,7 @@
       },
       {
         "heading": "Destinataires des données",
-        "body": "Google ou Discord : authentification.\nSteam, PlayStation Network et Xbox : si tu lies un de ces comptes, pour importer ta bibliothèque et tes succès. Xbox passe par OpenXBL, un service tiers utilisé pour accéder à l'API Xbox Live.\nNeon : hébergement de la base de données (Union Européenne).\nVercel : hébergement du site.\nIGDB et RAWG : recherche de jeux — ne reçoivent jamais tes données personnelles, uniquement les termes recherchés."
+        "body": "Google ou Discord : authentification.\nSteam, PlayStation Network et Xbox : si tu lies un de ces comptes, pour importer ta bibliothèque et tes succès. Xbox passe par OpenXBL, un service tiers utilisé pour accéder à l'API Xbox Live.\nOVHcloud : hébergement du site, de la base de données, des photos de profil et des sauvegardes (Union européenne).\nIGDB et RAWG : recherche de jeux — ne reçoivent jamais tes données personnelles, uniquement les termes recherchés."
       },
       {
         "heading": "Durée de conservation",

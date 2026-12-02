@@ -55,11 +55,6 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "steamcdn-a.akamaihd.net",
       },
-      // Avatars uploaded before the move to S3; drop once they have been copied over.
-      {
-        protocol: "https",
-        hostname: "*.public.blob.vercel-storage.com",
-      },
       ...(mediaUrl
         ? [
             {
